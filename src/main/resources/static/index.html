@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>City Care Hospital, Chennai | Book a doctor's appointment</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&family=Noto+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M12 4h8v8h8v8h-8v8h-8v-8H4v-8h8z' fill='%23ce2b37'/></svg>">
+</head>
+<body>
+
+<div class="topbar">
+    <div class="wrap topbar-inner">
+        <span>Anna Nagar, Chennai 600040</span>
+        <span>OPD: Mon to Sat, 8 am to 7 pm</span>
+        <a href="tel:04440001234" class="emergency">24×7 Emergency <strong>044 4000 1234</strong></a>
+    </div>
+</div>
+
+<header class="site-header">
+    <div class="wrap header-inner">
+        <a href="#home" class="logo">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 4h8v8h8v8h-8v8h-8v-8H4v-8h8z"/></svg>
+            <span>City Care<small>Multispeciality Hospital</small></span>
+        </a>
+        <nav class="main-nav">
+            <a href="#home" data-page="home">Home</a>
+            <a href="#doctors" data-page="doctors">Find a doctor</a>
+            <a href="#appointments" data-page="appointments">Staff desk</a>
+            <a href="#book" data-page="book" class="nav-cta">Book appointment</a>
+        </nav>
+    </div>
+</header>
+
+<main id="app">
+
+    <!-- ============ HOME ============ -->
+    <section class="page" id="page-home">
+        <div class="hero">
+            <div class="wrap hero-grid">
+                <div class="hero-copy">
+                    <h1>Book your visit to City Care without waiting on the phone.</h1>
+                    <p>Choose a department and a day. We'll show you which of our doctors are free, and you can book a 30-minute consultation straight away.</p>
+
+                    <form class="finder" id="finder">
+                        <label>
+                            <span>Department</span>
+                            <select id="finder-dept"></select>
+                        </label>
+                        <label>
+                            <span>Date</span>
+                            <input type="date" id="finder-date">
+                        </label>
+                        <button class="btn btn-primary">Find doctors</button>
+                    </form>
+
+                    <p class="hero-note" id="hero-note"></p>
+                </div>
+                <figure class="hero-photo">
+                    <img src="https://images.unsplash.com/photo-1758691462651-611d730c5272?w=900&h=1000&fit=crop&crop=faces" alt="A doctor at her desk in a consultation room">
+                </figure>
+            </div>
+        </div>
+
+        <div class="wrap">
+            <div class="facts">
+                <div><strong id="stat-doctors">–</strong> consultants</div>
+                <div><strong id="stat-depts">–</strong> departments</div>
+                <div><strong id="stat-upcoming">–</strong> visits booked this week</div>
+                <div><strong>30 min</strong> per consultation</div>
+            </div>
+
+            <div class="section-head">
+                <h2>Our consultants</h2>
+                <a href="#doctors" class="link">See all doctors</a>
+            </div>
+            <div class="doctor-grid" id="home-doctors"></div>
+
+            <div class="section-head">
+                <h2>Departments</h2>
+            </div>
+            <ul class="dept-list" id="departments"></ul>
+
+            <div class="visit-info">
+                <div>
+                    <h3>Before your visit</h3>
+                    <p>Please arrive 15 minutes early and bring any earlier prescriptions or reports. If you can't make it, cancel from the front desk so someone else can take the slot.</p>
+                </div>
+                <div>
+                    <h3>Need help booking?</h3>
+                    <p>Call the front desk on <a href="tel:04440001234">044 4000 1234</a>, Monday to Saturday between 8 am and 7 pm.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ FIND A DOCTOR ============ -->
+    <section class="page" id="page-doctors">
+        <div class="wrap">
+            <div class="page-title">
+                <h1>Find a doctor</h1>
+                <p>All our consultants, with their OPD hours.</p>
+            </div>
+            <div class="filter-row" id="doctor-filter"></div>
+            <div class="doctor-grid" id="doctor-list"></div>
+        </div>
+    </section>
+
+    <!-- ============ BOOK ============ -->
+    <section class="page" id="page-book">
+        <div class="wrap narrow">
+            <div class="page-title">
+                <h1>Book an appointment</h1>
+            </div>
+
+            <ol class="progress" id="progress">
+                <li data-step="1">Choose a doctor</li>
+                <li data-step="2">Pick a time</li>
+                <li data-step="3">Patient details</li>
+                <li data-step="4">Confirm</li>
+            </ol>
+
+            <!-- 1 -->
+            <div class="step" data-panel="1">
+                <div class="filter-row" id="spec-filter"></div>
+                <div class="pick-list" id="book-doctors"></div>
+            </div>
+
+            <!-- 2 -->
+            <div class="step" data-panel="2" hidden>
+                <div class="chosen" id="chosen-doctor"></div>
+                <div class="date-strip" id="date-strip"></div>
+                <div id="slot-area"></div>
+                <div class="step-nav">
+                    <button class="btn btn-quiet" data-go="1">Change doctor</button>
+                </div>
+            </div>
+
+            <!-- 3 -->
+            <div class="step" data-panel="3" hidden>
+                <div class="panel">
+                    <div class="switch" id="patient-tabs" role="tablist">
+                        <button class="active" data-tab="existing" role="tab">I've visited before</button>
+                        <button data-tab="new" role="tab">First visit</button>
+                    </div>
+
+                    <div data-tabpanel="existing">
+                        <label class="field">
+                            <span>Your name</span>
+                            <select id="book-patient"></select>
+                        </label>
+                    </div>
+
+                    <form data-tabpanel="new" id="book-new-patient" class="field-grid" hidden>
+                        <label class="field"><span>Full name</span><input name="name" required autocomplete="name"></label>
+                        <label class="field"><span>Mobile number</span><input name="phone" required pattern="\d{10}" inputmode="numeric" placeholder="10 digits" autocomplete="tel-national"></label>
+                        <label class="field"><span>Email</span><input name="email" type="email" required autocomplete="email"></label>
+                        <label class="field"><span>Date of birth</span><input name="dateOfBirth" type="date"></label>
+                    </form>
+
+                    <label class="field">
+                        <span>What's the visit for? <em>Optional</em></span>
+                        <input id="book-reason" maxlength="255" placeholder="For example, knee pain for two weeks">
+                    </label>
+                </div>
+                <div class="step-nav">
+                    <button class="btn btn-quiet" data-go="2">Change time</button>
+                    <button class="btn btn-primary" id="to-confirm">Review booking</button>
+                </div>
+            </div>
+
+            <!-- 4 -->
+            <div class="step" data-panel="4" hidden>
+                <div class="slip" id="slip"></div>
+                <div class="step-nav">
+                    <button class="btn btn-quiet" data-go="3">Edit details</button>
+                    <button class="btn btn-primary btn-lg" id="confirm-booking">Confirm appointment</button>
+                </div>
+            </div>
+
+            <!-- done -->
+            <div class="step" data-panel="done" hidden>
+                <div class="done">
+                    <svg viewBox="0 0 48 48" class="done-mark" aria-hidden="true"><circle cx="24" cy="24" r="22"/><path d="M14 25l7 7 13-15"/></svg>
+                    <h2>Appointment confirmed</h2>
+                    <div id="done-details"></div>
+                    <p class="muted">Please arrive 15 minutes early with any earlier reports.</p>
+                    <div class="done-actions">
+                        <button class="btn btn-primary" id="book-another">Book another appointment</button>
+                        <a href="#home" class="btn btn-quiet">Back to home</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ STAFF DESK ============ -->
+    <section class="page" id="page-appointments">
+        <div class="wrap">
+            <div class="staff-head">
+                <div>
+                    <h1>Staff desk</h1>
+                    <p>Front desk view of every booking.</p>
+                </div>
+                <div class="staff-tabs">
+                    <a href="#appointments" class="active">Appointments</a>
+                    <a href="#patients">Patients</a>
+                    <button class="btn btn-quiet btn-sm" data-open="doctor-modal">Add a doctor</button>
+                </div>
+            </div>
+            <div class="filter-row" id="status-filter">
+                <button class="chip active" data-status="ALL">All</button>
+                <button class="chip" data-status="BOOKED">Booked</button>
+                <button class="chip" data-status="COMPLETED">Completed</button>
+                <button class="chip" data-status="CANCELLED">Cancelled</button>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                    <tr><th>No.</th><th>When</th><th>Patient</th><th>Doctor</th><th>Reason</th><th>Status</th><th><span class="sr">Actions</span></th></tr>
+                    </thead>
+                    <tbody id="appt-rows"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section class="page" id="page-patients">
+        <div class="wrap">
+            <div class="staff-head">
+                <div>
+                    <h1>Staff desk</h1>
+                    <p>Registered patients and how many visits each has booked.</p>
+                </div>
+                <div class="staff-tabs">
+                    <a href="#appointments">Appointments</a>
+                    <a href="#patients" class="active">Patients</a>
+                    <button class="btn btn-quiet btn-sm" data-open="patient-modal">Register a patient</button>
+                </div>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>No.</th><th>Name</th><th>Mobile</th><th>Email</th><th>Date of birth</th><th>Visits</th></tr></thead>
+                    <tbody id="patient-rows"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <div class="wrap footer-grid">
+        <div>
+            <a href="#home" class="logo logo-light">
+                <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 4h8v8h8v8h-8v8h-8v-8H4v-8h8z"/></svg>
+                <span>City Care<small>Multispeciality Hospital</small></span>
+            </a>
+            <p>14, 2nd Avenue, Anna Nagar<br>Chennai, Tamil Nadu 600040</p>
+        </div>
+        <div>
+            <h4>Hours</h4>
+            <p>OPD: Monday to Saturday, 8 am to 7 pm<br>Emergency and pharmacy: open 24 hours</p>
+        </div>
+        <div>
+            <h4>Contact</h4>
+            <p>Front desk: 044 4000 1234<br>care@citycarehospital.in</p>
+        </div>
+    </div>
+    <div class="wrap footer-note">
+        MediBook student project built with Java, Spring Boot and JavaScript. City Care Hospital is fictional. Photos from Unsplash.
+    </div>
+</footer>
+
+<!-- Modals -->
+<dialog id="doctor-modal" class="modal">
+    <form id="doctor-form" class="field-grid">
+        <h2>Add a doctor</h2>
+        <label class="field"><span>Full name</span><input name="name" required placeholder="Without Dr."></label>
+        <label class="field"><span>Department</span><input name="specialization" required list="spec-list"></label>
+        <label class="field wide"><span>Email</span><input name="email" type="email" required></label>
+        <label class="field"><span>OPD starts</span><input name="workStart" type="time" value="09:00" step="1800" required></label>
+        <label class="field"><span>OPD ends</span><input name="workEnd" type="time" value="17:00" step="1800" required></label>
+        <label class="field wide"><span>Photo link <em>Optional</em></span><input name="photoUrl" type="url" placeholder="https://…"></label>
+        <datalist id="spec-list"></datalist>
+        <div class="modal-actions wide">
+            <button type="button" class="btn btn-quiet" data-close>Cancel</button>
+            <button class="btn btn-primary">Add doctor</button>
+        </div>
+    </form>
+</dialog>
+
+<dialog id="patient-modal" class="modal">
+    <form id="patient-form" class="field-grid">
+        <h2>Register a patient</h2>
+        <label class="field wide"><span>Full name</span><input name="name" required></label>
+        <label class="field"><span>Mobile number</span><input name="phone" required pattern="\d{10}" inputmode="numeric" placeholder="10 digits"></label>
+        <label class="field"><span>Email</span><input name="email" type="email" required></label>
+        <label class="field"><span>Date of birth</span><input name="dateOfBirth" type="date"></label>
+        <div class="modal-actions wide">
+            <button type="button" class="btn btn-quiet" data-close>Cancel</button>
+            <button class="btn btn-primary">Register patient</button>
+        </div>
+    </form>
+</dialog>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
